@@ -291,7 +291,7 @@ def load_game(game_state: GameState, game_controller: GameController):
     # displayed first in the list.
     autosaves = list(filter(lambda file_name: file_name.startswith(AUTOSAVE_PREFIX), os.listdir(SAVES_DIR)))
     saves = list(
-        filter(lambda file_name: file_name.startswith("save-"),
+        filter(lambda file_name: file_name.startswith("save"),
                [f for f in os.listdir(SAVES_DIR) if not f.startswith('.')]))
     autosaves.sort(reverse=True)
     saves.sort(reverse=True)
