@@ -33,7 +33,7 @@ dependencies = [
     # non-Windows machines.
     "miniupnpc==2.0.2; platform_system != 'Windows'",
     "miniupnpc==2.2.7; platform_system == 'Windows'",
-    "filelock==4.2.1"
+    "filelock==4.3.0"
 ]
 dynamic = [
     "version"
