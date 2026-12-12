@@ -19,6 +19,7 @@ jobs:
       - name: Install requirements
         run: |
           python -m pip install --upgrade pip
+          $env:CFLAGS = "-Wno-error=incompatible-pointer-types"
           pip install -r dev_requirements.txt
       - name: Bundle (MacOS)
         run: |
@@ -37,7 +38,6 @@ jobs:
         # during the bundle.
         run: |
           cp source/resources/dll/miniupnpc.dll C:\hostedtoolcache\windows\Python\3.13.17\x64\lib\site-packages\
-          $env:CFLAGS = "-Wno-error=incompatible-pointer-types"
           python -m nuitka --onefile --standalone --include-data-dir=source=source --remove-output --assume-yes-for-downloads --mingw64 --windows-icon-from-ico=source/resources/icon.png --user-package-configuration-file=windows-nuitka-package.config.yml --noinclude-setuptools-mode=nofollow microcosm.py
         if: matrix.os == 'windows-latest'
       - name: Upload artifact (MacOS)
