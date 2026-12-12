@@ -28,7 +28,7 @@ dependencies = [
     "python-vlc==3.0.16120",
     "platformdirs==3.9.1",
     "Pillow==13.0.0",
-    "miniupnpc==2.3.5",
+    "miniupnpc==2.3.3",
     "filelock==4.3.0"
 ]
 dynamic = [
