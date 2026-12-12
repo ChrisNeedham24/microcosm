@@ -21,10 +21,12 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: "3.12.16"
+        if: matrix.os == 'ubuntu-latest'
       - name: Set up Python (MacOS)
         uses: actions/setup-python@v7
         with:
           python-version: "3.12.10"
+        if: matrix.os == 'macos-latest'
       - name: Install system packages (Ubuntu)
         run: |
           sudo apt-get update -y
