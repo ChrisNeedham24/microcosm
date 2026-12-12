@@ -17,10 +17,16 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.ref }}
-      - name: Set up Python
+      - name: Set up Python (Ubuntu)
         uses: actions/setup-python@v7
         with:
-          python-version: "3.13.17"
+          python-version: "3.12.16"
+        if: matrix.os == 'ubuntu-latest'
+      - name: Set up Python (MacOS)
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12.10"
+        if: matrix.os == 'macos-latest'
       - name: Install system packages (Ubuntu)
         run: |
           sudo apt-get update -y
