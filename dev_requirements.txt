@@ -3,4 +3,4 @@ pylint==4.0.9
 coverage==6.5.0
 nuitka==2.8.1
 imageio==2.26.1
-hatch==1.14.0
+hatch==1.18.2
