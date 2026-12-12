@@ -7,7 +7,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [macos-latest, ubuntu-latest, windows-2022]
+        os: [macos-latest, ubuntu-latest, windows-latest]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -37,6 +37,7 @@ jobs:
         # during the bundle.
         run: |
           cp source/resources/dll/miniupnpc.dll C:\hostedtoolcache\windows\Python\3.13.17\x64\lib\site-packages\
+          $env:CFLAGS = "-Wno-error=incompatible-pointer-types"
           python -m nuitka --onefile --standalone --include-data-dir=source=source --remove-output --assume-yes-for-downloads --mingw64 --windows-icon-from-ico=source/resources/icon.png --user-package-configuration-file=windows-nuitka-package.config.yml --noinclude-setuptools-mode=nofollow microcosm.py
         if: matrix.os == 'windows-latest'
       - name: Upload artifact (MacOS)
